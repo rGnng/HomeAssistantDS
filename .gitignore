@@ -1,0 +1,7 @@
+build*/
+.local/
+.env*
+config.json
+*.token
+.DS_Store
+__pycache__/
