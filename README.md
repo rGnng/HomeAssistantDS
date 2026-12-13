@@ -2,8 +2,6 @@
 
 A dual-screen Home Assistant remote for the **ANBERNIC RG DS Plus** on nibOS. The upper display shows up to four live sensor readings. The lower screen holds the controls, including lights, switches, scenes and [climate settings](https://www.home-assistant.io/integrations/climate/). Extra sensors remain visible as read-only tiles below.
 
-<img src="docs/preview.png" width="400" alt="Sample dashboard with four sensor readings and four controls">
-
 ## Controls
 
 | Action | Handheld | Touch |
