@@ -8,7 +8,7 @@ find_path(JSON_INCLUDE json-c/json.h REQUIRED)
 find_library(CURL_LIB curl REQUIRED)
 find_library(JSON_LIB json-c REQUIRED)
 
-add_library(home src/home.cpp)
+add_library(home src/home.cpp src/dashboard.cpp)
 target_compile_features(home PUBLIC cxx_std_20)
 target_include_directories(home PUBLIC src)
 target_include_directories(home SYSTEM PRIVATE "${CURL_INCLUDE}" "${JSON_INCLUDE}")

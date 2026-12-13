@@ -245,6 +245,22 @@ int main(int argc, char** argv)
             if (s.status != "Connecting") {
                 std::printf("%s\n",s.status.c_str());
                 if (!s.online) return 1;
+                auto board = Dashboard::load();
+                if (board.invalid) { std::puts("Invalid dashboard"); return 1; }
+                if (!board.pages.empty()) {
+                    int slots=0, aux=0, missing=0;
+                    for (auto& page:board.pages) for (auto& item:page.slots) {
+                        if (item.id.empty()) continue;
+                        ++slots;
+                        if (!lookup(s.groups,item.id)) ++missing;
+                        if (!item.aux.empty()) {
+                            ++aux;
+                            if (!lookup(s.groups,item.aux)) ++missing;
+                        }
+                    }
+                    std::printf("Pages %zu, slots %d, auxiliary %d, missing %d\n",board.pages.size(),slots,aux,missing);
+                    return missing ? 1 : 0;
+                }
                 for (int n = 0; n < Count; ++n) std::printf("%s %zu\n",labels[n],s.groups[n].size());
                 return 0;
             }

@@ -5,3 +5,4 @@ config.json
 *.token
 .DS_Store
 __pycache__/
+dashboard*.json
